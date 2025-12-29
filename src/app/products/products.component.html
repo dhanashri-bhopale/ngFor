@@ -1,0 +1,28 @@
+<div class="container">
+  <h1 class="bg-primary text-white p-2 text-center">Products Task</h1>
+  <div class="row">
+    <div 
+    *ngFor="let p of productsArr"
+    class="col-md-3 mb-4">
+      <mat-card class="example-card products-card">
+        <strong class="bg-danger p-2 rounded-pill text-white">{{p.discountPercentage}}</strong>
+        <img
+          mat-card-image
+          [src]="p.thumbnail"
+          [alt]="p.title"
+        />
+        <h4><strong class="mt-4">{{p.title}}</strong></h4>
+        <mat-card-content>
+          <p [title]="p.description">{{p.description}}</p>
+        </mat-card-content>
+        <h4 class="mb-0 brand">{{p.brand}}</h4>
+        <h2><strong>$ {{p.price}}</strong></h2>
+        <strong class="alert alert-success p-2 rounded-pill">{{p.availabilityStatus}}</strong>
+        <mat-card-actions class="d-flex btn button mt-2">
+          <button mat-raised-button color="warn">Add to Card</button>
+          <button mat-raised-button color="primary">Buy Now</button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+</div>

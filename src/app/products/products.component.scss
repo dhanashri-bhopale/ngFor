@@ -1,0 +1,24 @@
+.products-card{
+    
+    img{
+        width: 200px;
+        height: 200px;
+        margin: 0 auto;
+    }
+    p{
+        height: 35px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    button{
+        flex-grow: 1;
+    }
+    .brand{
+        color: grey;
+    }
+}
+
+.products-card:is(:hover, :active, :focus){
+    box-shadow: 2px 2px 4px 3px rgb(0, 0, 0, .2);
+}

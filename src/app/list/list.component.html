@@ -1,0 +1,273 @@
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <h2 class="bg-warning text-center p-2">Languages</h2>
+            <ul class="list-group">
+                <li 
+                *ngFor="let l of langs"
+                class="list-group-item">
+                I want to master {{l}}
+                </li>
+            </ul>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <h2 class="bg-warning text-center p-2">Items</h2>
+            <ul class="list-group">
+                <li 
+                *ngFor="let i of items"
+                class="list-group-item">
+                    {{i}}
+                </li>
+            </ul>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <h2 class="bg-warning text-center p-2">Hobbies</h2>
+            <ul class="list-group">
+                <li 
+                *ngFor="let h of hobbies, let i = index"
+                class="list-group-item">
+                    {{i + 1}}. {{h}}
+                </li>
+            </ul>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <h2 class="bg-warning text-center p-2">Languages</h2>
+            <ul class="list-group">
+                <li 
+                *ngFor="let lang of languages"
+                class="list-group-item">
+                    <strong>{{lang}}</strong>
+                </li>
+            </ul>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <h2 class="bg-warning text-center p-2">Fruits</h2>
+            <ul class="list-group">
+                <li 
+                *ngFor="let f of fruits"
+                class="list-group-item">
+                    I eat {{f}}
+                </li>
+            </ul>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <h2 class="bg-warning text-center p-2">Frameworks</h2>
+            <ul class="list-group">
+                <li 
+                *ngFor="let f of frameworks"
+                class="list-group-item">
+                    I will study <a [href]="f.name" target="_blank">{{f.name}}
+                        <img [src]="f.url" alt="">
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <h2 class="bg-warning text-center p-2">Tasks</h2>
+            <ul class="list-group">
+                <li 
+                *ngFor="let t of tasks"
+                class="list-group-item">
+                    {{t}}
+                </li>
+            </ul>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <h2 class="bg-warning text-center p-2">Movies</h2>
+            <ul class="list-group">
+                <li 
+                *ngFor="let m of movies"
+                class="list-group-item">
+                    Show: "{{m.title}}" - Rating: "{{m.rating}}"
+                </li>
+            </ul>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <h2 class="bg-warning text-center p-2">Employees</h2>
+            <ul class="list-group">
+                <li 
+                *ngFor="let e of employees"
+                class="list-group-item">
+                    {{e.name}} ( {{e.role}} )
+                </li>
+            </ul>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <h2 class="bg-warning text-center p-2">Colors</h2>
+            <ul class="list-group">
+                <li 
+                *ngFor="let c of colors"
+                class="list-group-item" [style.background-color] ='c'>
+                    {{c}}
+                </li>
+            </ul>
+        </div>
+
+        <div class="col-md-6">
+            <h2 class="bg-warning text-center p-2">Employees Detail</h2>
+            <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Sr No.</th>
+                        <th>Name</th>
+                        <th>Dept</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let emp of employees2, let i = index">
+                        <td>{{i + 1}}</td>
+                        <td>{{emp.name}}</td>
+                        <td>{{emp.dept}}</td>
+                        <td>{{emp.email}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <h2 class="bg-warning text-center p-2">Products</h2>
+            <ul class="list-group">
+                <li 
+                *ngFor="let p of products"
+                class="list-group-item">
+                    {{p.title}} | {{p.price}}
+                </li>
+            </ul>
+        </div>
+
+        <div class="col-md-6">
+            <h2 class="bg-warning text-center p-2">Books</h2>
+            <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Sr No.</th>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Genre</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let b of books, let i = index">
+                        <td>{{i + 1}}</td>
+                        <td>{{b.title}}</td>
+                        <td>{{b.author}}</td>
+                        <td>{{b.genre}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        </div>
+
+        <div class="col-md-6">
+            <h2 class="bg-warning text-center p-2">Earnings</h2>
+            <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Sr No.</th>
+                        <th>Month</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let e of earnings, let i = index">
+                        <td>{{i + 1}}</td>
+                        <td>{{e.month}}</td>
+                        <td *ngIf="e.amount > 13000 ;else color" class="bg-success">  {{e.amount}}</td>
+
+                        <ng-template #color>
+                            <td>{{e.amount}}</td>
+                        </ng-template>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        </div>
+
+        <div class="col-md-6">
+            <h2 class="bg-warning text-center p-2">Tasks</h2>
+            <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let t of tasks2">
+                        <td>{{t.title}}</td>
+                        <td *ngIf="t.status === 'Done'; else danger" class="bg-success">{{t.status}}</td>
+
+                        <ng-template #danger>
+                            <td class="bg-danger">{{t.status}}</td>
+                        </ng-template>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        </div>
+
+        <div class="col-md-6">
+            <h2 class="bg-warning text-center p-2">Courses</h2>
+            <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Sr No.</th>
+                        <th>Course Name</th>
+                        <th>Duration</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let c of courses, let i = index">
+                        <td>{{i + 1}}</td>
+                        <td>{{c.name}}</td>
+                        <td>{{c.duration}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <h2 class="bg-warning text-center p-2">Contacts</h2>
+            <ul class="list-group">
+                <li 
+                *ngFor="let c of contacts"
+                class="list-group-item">
+                    {{c.name}} | {{c.phone}}
+                </li>
+            </ul>
+        </div>
+
+
+
+
+        <!-- <div class="col-md-6 mb-4">
+            <h2 class="bg-warning text-center p-2">Employees</h2>
+            <ul class="list-group">
+                <li 
+                *ngFor="let e of employees"
+                class="list-group-item">
+                    
+                </li>
+            </ul>
+        </div> -->
+
+        
+    </div>
+</div>
